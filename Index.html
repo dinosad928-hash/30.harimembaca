@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOMUNITAS 30 HARI MEMBACA - PABOBA | Pantang Bobo Sebelum Baca</title>
+  
+  <!-- Google Fonts: Outfit (Modern Sans), Lora (Literary Serif) & Amiri (Arabic Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            paboba: {
+              light: '#FEF9C3',
+              warm: '#FDE047',
+              gold: '#FACC15',
+              amber: '#EAB308',
+              darkBg: '#12110E',
+              darkCard: '#1C1A15',
+              darkBorder: '#2E2A21',
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6' },
+              '50%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Gradients & Smooth Motion Rules */
+    :root {
+      --hero-gradient: linear-gradient(155deg, #FDE047 0%, #FEF9C3 42%, #FFFFFF 100%);
+      --card-hover-shadow: 0 20px 40px -15px rgba(234, 179, 8, 0.25);
+    }
+
+    html.dark {
+      --hero-gradient: linear-gradient(155deg, #2A230D 0%, #1A1710 48%, #12110E 100%);
+      --card-hover-shadow: 0 20px 40px -15px rgba(250, 204, 21, 0.12);
+    }
+
+    .bg-hero-custom {
+      background: var(--hero-gradient);
+      transition: background 0.5s ease;
+    }
+
+    .bg-yellow-grad {
+      background: linear-gradient(135deg, #FDE047 0%, #FACC15 100%);
+    }
+
+    .bg-yellow-soft-grad {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFFFF 100%);
+    }
+
+    html.dark .bg-yellow-soft-grad {
+      background: linear-gradient(180deg, #1E1B13 0%, #12110E 100%);
+    }
+
+    /* Scroll Reveal Motion Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), 
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
+    .reveal-delay-4 { transition-delay: 400ms; }
+
+    /* Interactive Button Spring & Ripple Effect */
+    .btn-motion {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  box-shadow 0.28s ease, 
+                  background-color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    .btn-motion:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-motion:active {
+      transform: scale(0.95);
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      background-color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    html.dark .ripple-wave {
+      background-color: rgba(250, 204, 21, 0.3);
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Dropdown Menu Smooth Transition */
+    .dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.97);
+      transform-origin: top left;
+      transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .dropdown-panel,
+    .dropdown-wrapper.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Card Elevation Hover */
+    .program-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                  box-shadow 0.35s ease, 
+                  border-color 0.3s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    /* Modal Backdrop & Content Motion */
+    .modal-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      transform: translateY(24px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Kinetic Typography & Random Character Motion */
+    .char-kinetic {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+      will-change: transform;
+    }
+
+    .char-kinetic.is-shuffling {
+      transform: translateY(-6px) rotate(var(--rand-rot, 6deg)) scale(1.08);
+    }
+
+    .paboba-letter {
+      display: inline-block;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .paboba-letter:hover {
+      transform: translateY(-6px) rotate(-6deg) scale(1.12);
+    }
+
+    /* Tagline Gentle Wave Motion */
+    .tagline-word {
+      display: inline-block;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tagline-word:hover {
+      transform: translateY(-5px) scale(1.06);
+    }
+
+    /* Alternating Background Silhouettes (Crossfade & Gentle Float) */
+    .hero-silhouette-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 2.2s ease-in-out, transform 6s ease-in-out;
+    }
+
+    .hero-silhouette-layer.active-scene {
+      opacity: 1;
+      transform: translateY(0) scale(1.02);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #EAB308;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-stone-900 dark:bg-paboba-darkBg dark:text-stone-100 font-sans antialiased selection:bg-amber-300 selection:text-stone-950 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-paboba-darkBg/85 border-b border-amber-200/70 dark:border-paboba-darkBorder transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Brand Identity (Transparent Vector PABOBA Logo) -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-12 flex items-center justify-center transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
+            <svg viewBox="0 0 120 142" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PABOBA">
+              <!-- Halaman buku terbuka di bagian atas -->
+              <path d="M40 8 L96 17" stroke="#EAB308" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M35 16 L93 25" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Masking presisi 3 huruf Z transparan -->
+              <defs>
+                <mask id="pabobaZMaskHeader">
+                  <rect width="120" height="142" fill="white"/>
+                  <path d="M35 45 H50 L35 63 H50" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M32 71 H47 L32 89 H47" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M56 61 H80 L56 88 H80" stroke="black" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </mask>
+              </defs>
+              <path d="M32 23 L90 32 C97 33 101 39 99 46 L86 98 C84 105 78 109 71 108 L64 107 L51 122 L53 105 L24 100 C17 99 13 93 15 86 L26 30 C27 25 29 22 32 23 Z" fill="#EAB308" mask="url(#pabobaZMaskHeader)"/>
+              <text x="60" y="138" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" class="fill-[#1E293B] dark:fill-amber-300 transition-colors">PABOBA</text>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-stone-900 dark:text-amber-300 leading-tight">
+              PABOBA
+            </span>
+            <span class="text-[11px] sm:text-xs text-stone-600 dark:text-stone-400 font-medium leading-tight">
+              Komunitas <span class="num-scramble" data-target="30">30</span> Hari Membaca
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop & Tablet Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#about" class="btn-motion px-4 py-2 rounded-full text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800">
+            About Us
+          </a>
+
+          <!-- Dropdown: Register -->
+          <div class="relative group dropdown-wrapper">
+            <button type="button" onclick="toggleDesktopDropdown(this)" class="btn-motion px-4 py-2 rounded-full text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 flex items-center gap-1.5">
+              <span>Register</span>
+              <span class="text-[10px] opacity-70 transition-transform duration-200 group-hover:rotate-180">&#9662;</span>
+            </button>
+            <div class="dropdown-panel absolute left-0 mt-2 w-60 rounded-2xl bg-white dark:bg-paboba-darkCard shadow-xl border border-amber-200/80 dark:border-paboba-darkBorder p-2 z-50">
+              <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                Pendaftaran Program
+              </div>
+              <a href="https://forms.gle/daftar-c30hm-paboba" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="1">1</span>. Join C<span class="num-scramble" data-target="30">30</span>HM</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </a>
+              <a href="https://forms.gle/daftar-nlc-paboba" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="2">2</span>. Join NLC</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </a>
+              <a href="https://forms.gle/daftar-event-paboba" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="3">3</span>. Join Event PABOBA</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </a>
+              <a href="https://forms.gle/daftar-saturasa-paboba" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="4">4</span>. Join Circle SATURASA</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dropdown: Reports -->
+          <div class="relative group dropdown-wrapper">
+            <button type="button" onclick="toggleDesktopDropdown(this)" class="btn-motion px-4 py-2 rounded-full text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 flex items-center gap-1.5">
+              <span>Reports</span>
+              <span class="text-[10px] opacity-70 transition-transform duration-200 group-hover:rotate-180">&#9662;</span>
+            </button>
+            <div class="dropdown-panel absolute left-0 mt-2 w-56 rounded-2xl bg-white dark:bg-paboba-darkCard shadow-xl border border-amber-200/80 dark:border-paboba-darkBorder p-2 z-50">
+              <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                Laporan & Rekapitulasi
+              </div>
+              <button onclick="openReportComingSoon('Laporan Challenge 30 Hari Membaca (C30HM)')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="1">1</span>. Laporan C<span class="num-scramble" data-target="30">30</span>HM</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </button>
+              <button onclick="openReportComingSoon('Laporan Next Page Challenge (NPC)')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="2">2</span>. Laporan NPC</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </button>
+              <button onclick="openReportComingSoon('Laporan Next Line Challenge (NLC)')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800 transition-colors flex items-center justify-between">
+                <span><span class="num-scramble" data-target="3">3</span>. Laporan NLC</span>
+                <span class="text-xs text-amber-600 dark:text-amber-400">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-motion px-4 py-2 rounded-full text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-amber-100/80 dark:hover:bg-stone-800">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <!-- Light / Night Mode Toggle -->
+          <button id="themeToggle" type="button" aria-label="Ubah Tema Terang atau Gelap" class="btn-motion px-3.5 py-2 rounded-full text-xs font-semibold border border-amber-300 dark:border-stone-700 bg-amber-50/90 dark:bg-stone-800/90 text-stone-800 dark:text-amber-300 flex items-center gap-2 shadow-sm">
+            <span id="themeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-amber-300 transition-colors"></span>
+            <span id="themeLabel">Mode Malam</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden btn-motion p-2.5 rounded-xl border border-amber-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-100">
+            <div class="w-5 h-4 flex flex-col justify-between items-end" id="hamburgerLines">
+              <span class="w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-right"></span>
+              <span class="w-3.5 h-0.5 bg-current rounded-full transition-all duration-300"></span>
+              <span class="w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-right"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobileDrawer" class="md:hidden max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white/95 dark:bg-paboba-darkCard/95 border-b border-amber-200/70 dark:border-paboba-darkBorder">
+      <div class="px-4 pt-3 pb-6 space-y-2">
+        <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-stone-800 dark:text-stone-100 hover:bg-amber-100/70 dark:hover:bg-stone-800">
+          About Us
+        </a>
+
+        <!-- Mobile Accordion: Register -->
+        <div class="rounded-xl border border-amber-200/60 dark:border-stone-800 overflow-hidden">
+          <button type="button" onclick="toggleMobileAccordion('mobRegPanel', this)" class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-stone-800 dark:text-stone-100 bg-amber-50/60 dark:bg-stone-800/50">
+            <span>Register</span>
+            <span class="text-xs transition-transform duration-300">+</span>
+          </button>
+          <div id="mobRegPanel" class="max-h-0 overflow-hidden transition-all duration-300 bg-white dark:bg-paboba-darkCard">
+            <div class="p-2 space-y-1">
+              <a href="https://forms.gle/daftar-c30hm-paboba" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="1">1</span>. Join C<span class="num-scramble" data-target="30">30</span>HM</a>
+              <a href="https://forms.gle/daftar-nlc-paboba" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="2">2</span>. Join NLC</a>
+              <a href="https://forms.gle/daftar-event-paboba" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="3">3</span>. Join Event PABOBA</a>
+              <a href="https://forms.gle/daftar-saturasa-paboba" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="4">4</span>. Join Circle SATURASA</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Accordion: Reports -->
+        <div class="rounded-xl border border-amber-200/60 dark:border-stone-800 overflow-hidden">
+          <button type="button" onclick="toggleMobileAccordion('mobRepPanel', this)" class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-stone-800 dark:text-stone-100 bg-amber-50/60 dark:bg-stone-800/50">
+            <span>Reports</span>
+            <span class="text-xs transition-transform duration-300">+</span>
+          </button>
+          <div id="mobRepPanel" class="max-h-0 overflow-hidden transition-all duration-300 bg-white dark:bg-paboba-darkCard">
+            <div class="p-2 space-y-1">
+              <button onclick="closeMobileMenu(); openReportComingSoon('Laporan Challenge 30 Hari Membaca (C30HM)')" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="1">1</span>. Laporan C<span class="num-scramble" data-target="30">30</span>HM</button>
+              <button onclick="closeMobileMenu(); openReportComingSoon('Laporan Next Page Challenge (NPC)')" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="2">2</span>. Laporan NPC</button>
+              <button onclick="closeMobileMenu(); openReportComingSoon('Laporan Next Line Challenge (NLC)')" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:bg-amber-100/70 dark:hover:bg-stone-800"><span class="num-scramble" data-target="3">3</span>. Laporan NLC</button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-stone-800 dark:text-stone-100 hover:bg-amber-100/70 dark:hover:bg-stone-800">
+          Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative bg-hero-custom pt-16 pb-24 sm:pt-24 sm:pb-32 overflow-hidden">
+    <!-- Subtle Decorative Geometric Shapes (No Clutter) -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-300/30 dark:bg-amber-500/10 blur-3xl animate-float-slow"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-yellow-200/50 dark:bg-yellow-500/5 blur-2xl"></div>
+
+    <!-- Alternating Vector Silhouettes (Reading Alone vs Circle Discussion) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none">
+      <!-- Scene A: Seseorang duduk tenang membaca buku -->
+      <div id="silhouetteScene1" class="hero-silhouette-layer active-scene">
+        <svg viewBox="0 0 900 340" class="w-full max-w-5xl h-auto text-amber-900/[0.065] dark:text-amber-300/[0.055]" fill="currentColor">
+          <!-- Cahaya lampu baca lembut -->
+          <path d="M450 20 L310 340 L590 340 Z" opacity="0.45" />
+          <!-- Lantai / Dudukan santai -->
+          <ellipse cx="450" cy="318" rx="190" ry="14" opacity="0.6" />
+          <!-- Siluet Pembaca Duduk Tenang -->
+          <circle cx="432" cy="175" r="24" />
+          <path d="M402 212 C402 198, 462 198, 466 218 L478 278 C482 296, 465 312, 442 312 L396 312 C376 312, 372 292, 385 276 Z" />
+          <!-- Buku terbuka di pangkuan -->
+          <path d="M455 232 L505 220 L512 252 L462 264 Z" opacity="0.9" />
+          <path d="M462 232 L422 224 L418 254 L458 264 Z" opacity="0.75" />
+          <!-- Tumpukan buku kecil di samping -->
+          <rect x="315" y="294" width="54" height="10" rx="4" />
+          <rect x="320" y="282" width="46" height="10" rx="4" opacity="0.8" />
+          <rect x="325" y="271" width="38" height="9" rx="4" opacity="0.65" />
+        </svg>
+      </div>
+
+      <!-- Scene B: Sekelompok sahabat komunitas duduk melingkar berdiskusi buku -->
+      <div id="silhouetteScene2" class="hero-silhouette-layer">
+        <svg viewBox="0 0 900 340" class="w-full max-w-5xl h-auto text-amber-900/[0.065] dark:text-amber-300/[0.055]" fill="currentColor">
+          <!-- Alas lingkaran diskusi -->
+          <ellipse cx="450" cy="318" rx="280" ry="15" opacity="0.55" />
+          <!-- Anggota 1 (Kiri) -->
+          <circle cx="290" cy="186" r="21" />
+          <path d="M265 218 C268 205, 315 205, 322 222 L334 282 C336 298, 320 310, 298 310 L264 310 C248 310, 246 294, 255 278 Z" />
+          <path d="M318 238 L354 228 L358 252 L322 260 Z" opacity="0.85" />
+          <!-- Anggota 2 (Tengah - sedang berbagi cerita buku) -->
+          <circle cx="448" cy="176" r="22" />
+          <path d="M418 208 C422 195, 474 195, 478 210 L488 282 C490 298, 472 310, 448 310 L418 310 C398 310, 396 294, 405 278 Z" />
+          <!-- Gestur tangan berdiskusi & buku di tengah -->
+          <rect x="424" y="292" width="48" height="10" rx="4" opacity="0.85" />
+          <rect x="430" y="281" width="36" height="9" rx="4" opacity="0.7" />
+          <!-- Anggota 3 (Kanan) -->
+          <circle cx="608" cy="186" r="21" />
+          <path d="M578 222 C585 205, 632 205, 635 218 L645 278 C654 294, 652 310, 636 310 L602 310 C580 310, 564 298, 566 282 Z" />
+          <path d="M582 238 L546 228 L542 252 L578 260 Z" opacity="0.85" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <!-- Transparent Official PABOBA Logo Emblem -->
+      <div class="reveal flex justify-center mb-5">
+        <div class="w-20 h-24 sm:w-24 sm:h-28 transition-transform duration-500 hover:scale-105">
+          <svg viewBox="0 0 120 142" class="w-full h-full overflow-visible drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Resmi PABOBA">
+            <defs>
+              <mask id="pabobaZMaskHero">
+                <rect width="120" height="142" fill="white"/>
+                <path d="M35 45 H50 L35 63 H50" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M32 71 H47 L32 89 H47" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M56 61 H80 L56 88 H80" stroke="black" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </mask>
+            </defs>
+            <path d="M40 8 L96 17" stroke="#EAB308" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M35 16 L93 25" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M32 23 L90 32 C97 33 101 39 99 46 L86 98 C84 105 78 109 71 108 L64 107 L51 122 L53 105 L24 100 C17 99 13 93 15 86 L26 30 C27 25 29 22 32 23 Z" fill="#EAB308" mask="url(#pabobaZMaskHero)"/>
+            <text x="60" y="138" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" class="fill-[#1E293B] dark:fill-amber-300 transition-colors">PABOBA</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Emblem / Badge with Arabic Calligraphy (Clean Typography - No Side Lines, Box, or Pill) -->
+      <div class="reveal inline-flex items-baseline justify-center gap-3 mb-7 px-2">
+        <span lang="ar" dir="rtl" class="font-arabic text-3xl sm:text-4xl font-bold text-stone-950 dark:text-amber-300 leading-none">
+          اِقْرَأْ
+        </span>
+        <span class="text-amber-700/70 dark:text-amber-400/70 font-light text-lg select-none">&bull;</span>
+        <span class="font-serif italic text-base sm:text-lg font-semibold tracking-wide text-stone-800 dark:text-amber-100">
+          Bacalah!
+        </span>
+      </div>
+
+      <!-- Main Title with Dynamic Kinetic & Random Character Motion -->
+      <h1 class="reveal reveal-delay-1 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-950 dark:text-white leading-[1.18] mb-6">
+        <span id="kineticCommunityTitle" onmouseenter="triggerKineticScramble()" onclick="triggerKineticScramble()" title="Klik atau arahkan kursor untuk animasi teks" class="cursor-pointer inline-block">
+          KOMUNITAS 30 HARI MEMBACA
+        </span>
+        <br class="hidden sm:inline" />
+        <span id="pabobaBadgeTitle" onmouseenter="triggerPabobaRandomMotion()" onclick="triggerPabobaRandomMotion()" title="Klik untuk mengacak gerakan huruf PABOBA" class="cursor-pointer inline-flex items-center justify-center gap-0.5 mt-2 px-5 py-1 rounded-2xl bg-yellow-grad text-stone-950 shadow-sm select-none">
+          <span class="paboba-letter">P</span>
+          <span class="paboba-letter">A</span>
+          <span class="paboba-letter">B</span>
+          <span class="paboba-letter">O</span>
+          <span class="paboba-letter">B</span>
+          <span class="paboba-letter">A</span>
+        </span>
+      </h1>
+
+      <!-- Primary Tagline (Clean without side dashes + Interactive Wave Motion) -->
+      <p id="taglineMotion" onmouseenter="triggerTaglineWave()" onclick="triggerTaglineWave()" title="Klik atau arahkan kursor untuk animasi tagline" class="reveal reveal-delay-2 font-serif italic text-xl sm:text-2xl lg:text-3xl text-stone-700 dark:text-amber-200/90 max-w-2xl mx-auto mb-6 select-none">
+        <span class="tagline-word">Pantang</span>
+        <span class="tagline-word">Bobo</span>
+        <span class="tagline-word">Sebelum</span>
+        <span class="tagline-word">Baca</span>
+      </p>
+
+      <p class="reveal reveal-delay-3 text-sm sm:text-base lg:text-lg text-stone-600 dark:text-stone-300 max-w-xl mx-auto leading-relaxed mb-10">
+        Ruang tumbuh bersama bagi para pecinta buku dan penulis pemula untuk merawat kebiasaan membaca setiap hari sebelum terlelap.
+      </p>
+
+      <!-- Interactive CTA Buttons -->
+      <div class="reveal reveal-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://forms.gle/daftar-c30hm-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion w-full sm:w-auto px-8 py-4 rounded-2xl bg-stone-950 dark:bg-amber-400 text-amber-300 dark:text-stone-950 font-bold text-sm sm:text-base shadow-lg hover:shadow-xl">
+          Daftar Tantangan Sekarang
+        </a>
+        <a href="#program-2027" class="btn-motion w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-stone-100 border border-amber-300 dark:border-stone-700 font-semibold text-sm sm:text-base hover:bg-amber-50 dark:hover:bg-stone-800">
+          Jelajahi Program <span class="num-scramble" data-target="2027">2027</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT US SECTION ==================== -->
+  <section id="about" class="py-20 sm:py-24 bg-white dark:bg-paboba-darkBg border-t border-amber-100 dark:border-paboba-darkBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Typography Statement -->
+        <div class="lg:col-span-5 reveal">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400 mb-3">
+            <span class="num-scramble" data-target="01">01</span> / Tentang Kami
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 dark:text-white leading-snug mb-4">
+            Menjadikan buku sebagai teman penutup hari.
+          </h2>
+          <div class="w-16 h-1 rounded-full bg-yellow-grad"></div>
+        </div>
+
+        <!-- Right Column: Narrative -->
+        <div class="lg:col-span-7 reveal reveal-delay-1 space-y-5 text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
+          <p>
+            <strong class="text-stone-900 dark:text-amber-300 font-semibold">PABOBA (Pantang Bobo Sebelum Baca)</strong> lahir dari semangat sederhana: menyisihkan waktu sejenak di penghujung hari untuk membaca, merenung, dan menuliskan kembali gagasan bermakna.
+          </p>
+          <p>
+            Berlandaskan wahyu pertama <em>"Iqra, bacalah!"</em>, kami percaya bahwa konsistensi kecil yang dilakukan bersama-sama dalam lingkungan yang hangat akan melahirkan kebiasaan literasi yang mengakar kuat—baik secara daring maupun tatap muka lintas kota.
+          </p>
+
+          <!-- Minimalist Highlight Metrics with Random Number Scramble -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-amber-100 dark:border-stone-800">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-amber-300"><span class="num-scramble" data-target="30">30</span></div>
+              <div class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Hari Konsisten</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-amber-300"><span class="num-scramble" data-target="05">05</span></div>
+              <div class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Pilar Literasi</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-amber-300"><span class="num-scramble" data-target="04">04</span></div>
+              <div class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Squad Regional</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRAM & STRUKTUR BAGAN 2027 ==================== -->
+  <section id="program-2027" class="py-20 sm:py-28 bg-yellow-soft-grad border-t border-amber-200/60 dark:border-paboba-darkBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400 mb-3">
+          <span class="num-scramble" data-target="02">02</span> / Ekosistem & Kepengurusan
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-stone-950 dark:text-white mb-4">
+          Struktur Bagan & Program <span class="num-scramble" data-target="2027">2027</span>
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">
+          Lima pilar gerakan literasi beserta pembagian tim penggerak dan koordinator kegiatan PABOBA tahun <span class="num-scramble" data-target="2027">2027</span>.
+        </p>
+
+        <!-- Interactive View Switcher (Bagan & Program vs Fokus PIC 2027) -->
+        <div class="inline-flex p-1.5 mt-8 rounded-2xl bg-amber-100/90 dark:bg-stone-900 border border-amber-200 dark:border-stone-800">
+          <button type="button" id="tabProgramBtn" onclick="switchSectionTab('program')" class="btn-motion px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-amber-400 text-stone-950 shadow-sm">
+            <span class="num-scramble" data-target="5">5</span> Pilar Program
+          </button>
+          <button type="button" id="tabBaganBtn" onclick="switchSectionTab('bagan')" class="btn-motion px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 dark:text-stone-300">
+            Struktur Bagan & PIC <span class="num-scramble" data-target="2027">2027</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: 5 PILAR PROGRAM UTAMA -->
+      <div id="viewProgram" class="space-y-8 transition-all duration-300">
+        
+        <!-- Top Row: 3 Columns on Desktop, 2 on Tablet, 1 on Mobile -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Program 1: PABOBA Reading Challenge -->
+          <article class="reveal program-card rounded-3xl bg-white dark:bg-paboba-darkCard border border-amber-200/80 dark:border-paboba-darkBorder p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-2xl bg-yellow-grad flex items-center justify-center font-bold text-sm text-stone-950">
+                  <span class="num-scramble" data-target="01">01</span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/80 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                  Reading
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
+                PABOBA Reading Challenge
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                Tantangan konsisten membaca buku setiap hari dengan pendampingan grup yang suportif.
+              </p>
+              
+              <!-- Sub-programs -->
+              <div class="space-y-3 border-t border-amber-100 dark:border-stone-800 pt-5">
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Challenge <span class="num-scramble" data-target="30">30</span> Hari Membaca
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                    Kelas terpisah Akhwat & Ikhwan
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Next Page Challenge (NPC)
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                    Tantangan lanjutan menuntaskan bacaan
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 flex items-center justify-between">
+              <a href="https://forms.gle/daftar-c30hm-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 hover:underline">
+                Daftar Program &rarr;
+              </a>
+              <button onclick="openReportComingSoon('Laporan Challenge 30 Hari Membaca (C30HM)')" class="btn-motion text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white">
+                Lihat Laporan
+              </button>
+            </div>
+          </article>
+
+          <!-- Program 2: PABOBA Writing Challenge -->
+          <article class="reveal reveal-delay-1 program-card rounded-3xl bg-white dark:bg-paboba-darkCard border border-amber-200/80 dark:border-paboba-darkBorder p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-2xl bg-yellow-grad flex items-center justify-center font-bold text-sm text-stone-950">
+                  <span class="num-scramble" data-target="02">02</span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/80 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                  Writing
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
+                PABOBA Writing Challenge
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                Tantangan konsisten menulis untuk mengikat ilmu dari setiap halaman yang telah dibaca.
+              </p>
+              
+              <div class="space-y-3 border-t border-amber-100 dark:border-stone-800 pt-5">
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Next Line Challenge (NLC)
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                    Latihan merangkai tulisan rutin harian
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Memeluk Buku Bersama
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                    Proyek penerbitan buku Antologi komunitas
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 flex items-center justify-between">
+              <a href="https://forms.gle/daftar-nlc-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 hover:underline">
+                Join NLC &rarr;
+              </a>
+              <button onclick="openReportComingSoon('Laporan Next Line Challenge (NLC)')" class="btn-motion text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white">
+                Laporan NLC
+              </button>
+            </div>
+          </article>
+
+          <!-- Program 3: PABOBA Literacy Event -->
+          <article class="reveal reveal-delay-2 program-card rounded-3xl bg-white dark:bg-paboba-darkCard border border-amber-200/80 dark:border-paboba-darkBorder p-7 flex flex-col justify-between md:col-span-2 lg:col-span-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-2xl bg-yellow-grad flex items-center justify-center font-bold text-sm text-stone-950">
+                  <span class="num-scramble" data-target="03">03</span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/80 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                  Events & Squad
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
+                PABOBA Literacy Event
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                Pertemuan literasi daring maupun luring yang mempertemukan pembaca lintas daerah.
+              </p>
+              
+              <div class="space-y-3 border-t border-amber-100 dark:border-stone-800 pt-5">
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Online</div>
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200 mt-0.5">
+                    Diskusi LENTERA
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400">Literasi & Interaktif bersama narasumber</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Offline</div>
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200 mt-0.5">
+                    Traveling to Read (TREAD PABOBA)
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mb-2.5">Kegiatan baca bareng di ruang terbuka oleh Squad:</div>
+                  
+                  <!-- Squad Regional Tags -->
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-stone-800 text-stone-800 dark:text-amber-300 border border-amber-200/80 dark:border-stone-700">
+                      Squad Jakarta
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-stone-800 text-stone-800 dark:text-amber-300 border border-amber-200/80 dark:border-stone-700">
+                      Squad Jogja
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-stone-800 text-stone-800 dark:text-amber-300 border border-amber-200/80 dark:border-stone-700">
+                      Squad Solo
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-stone-800 text-stone-800 dark:text-amber-300 border border-amber-200/80 dark:border-stone-700">
+                      Squad Makassar
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4">
+              <a href="https://forms.gle/daftar-event-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 hover:underline">
+                Join Event PABOBA &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Row: 2 Centered Columns on Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+          
+          <!-- Program 4: PABOBA Creative Hub -->
+          <article class="reveal program-card rounded-3xl bg-white dark:bg-paboba-darkCard border border-amber-200/80 dark:border-paboba-darkBorder p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-2xl bg-yellow-grad flex items-center justify-center font-bold text-sm text-stone-950">
+                  <span class="num-scramble" data-target="04">04</span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/80 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                  Creative Hub
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
+                PABOBA Creative Hub
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                Wadah ekspresi dan pertukaran sudut pandang dari buku-buku yang telah selesai dibaca.
+              </p>
+              
+              <div class="border-t border-amber-100 dark:border-stone-800 pt-5">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Event Sharing Isi Buku (SHASIKU)
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                    Sesi bedah santai & berbagi intisari bacaan favorit anggota
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4">
+              <a href="https://forms.gle/daftar-saturasa-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 hover:underline">
+                Join Circle SATURASA &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Program 5: PABOBA Volunteer Mission Team -->
+          <article class="reveal reveal-delay-1 program-card rounded-3xl bg-white dark:bg-paboba-darkCard border border-amber-200/80 dark:border-paboba-darkBorder p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-2xl bg-yellow-grad flex items-center justify-center font-bold text-sm text-stone-950">
+                  <span class="num-scramble" data-target="05">05</span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/80 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                  Mission Team
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">
+                PABOBA Volunteer Mission Team
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400 mb-6 leading-relaxed">
+                Garda terdepan kontributor & penggerak kebaikan literasi yang menjaga nyala semangat komunitas.
+              </p>
+              
+              <div class="border-t border-amber-100 dark:border-stone-800 pt-5">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-stone-900/70 border border-amber-100 dark:border-stone-800">
+                  <div class="text-sm font-bold text-stone-900 dark:text-amber-200">
+                    Kontributor & Penggerak Literasi
+                  </div>
+                  <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                    Tim fasilitator tantangan, kurator konten, dan penggerak kegiatan sosial literasi
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4">
+              <a href="#contact" class="btn-motion text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 hover:underline">
+                Hubungi Tim Penggerak &rarr;
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: STRUKTUR BAGAN & PERSON IN CHARGE (PIC) 2027 -->
+      <div id="viewBagan" class="hidden transition-all duration-300">
+        <div class="max-w-5xl mx-auto">
+          
+          <!-- Top Node: Pimpinan / Koordinator Utama 2027 -->
+          <div class="flex flex-col items-center">
+            <div class="w-full max-w-md rounded-3xl bg-yellow-grad p-6 text-center shadow-md border border-amber-400">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-stone-800 mb-1">
+                Person in Charge & Kepengurusan
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-stone-950">
+                PABOBA Core Team <span class="num-scramble" data-target="2027">2027</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-800 mt-1 font-medium">
+                Koordinator Utama & Pengarah Program Literasi
+              </p>
+            </div>
+
+            <!-- Connector Vertical Line dari Core Team ke Cabang Utama -->
+            <div class="w-0.5 h-8 bg-amber-400 dark:bg-amber-500/60"></div>
+          </div>
+
+          <!-- Cabang Baris Atas (Divisi 01, 02, 03) dengan Garis Penghubung Penuh -->
+          <div class="relative">
+            <!-- Garis Horizontal Atas (Desktop) menghubungkan pusat kolom 1 ke kolom 3 -->
+            <div class="hidden lg:block absolute top-0 left-[16.666%] right-[16.666%] h-0.5 bg-amber-400 dark:bg-amber-500/60"></div>
+            <!-- Garis Horizontal Atas (Tablet) menghubungkan pusat kolom 1 ke kolom 2 -->
+            <div class="hidden md:block lg:hidden absolute top-0 left-1/4 right-1/4 h-0.5 bg-amber-400 dark:bg-amber-500/60"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <!-- PIC Divisi 1 -->
+              <div class="flex flex-col items-center">
+                <div class="hidden md:block w-0.5 h-6 bg-amber-400 dark:bg-amber-500/60"></div>
+                <div class="w-full h-full rounded-2xl bg-white dark:bg-paboba-darkCard border border-amber-200 dark:border-paboba-darkBorder p-5 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                      PIC Divisi <span class="num-scramble" data-target="01">01</span>
+                    </span>
+                    <span class="text-xs text-stone-400"><span class="num-scramble" data-target="2027">2027</span></span>
+                  </div>
+                  <h4 class="font-bold text-base text-stone-900 dark:text-white">
+                    Reading Challenge Division
+                  </h4>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 mb-3">
+                    Penanggung Jawab C<span class="num-scramble" data-target="30">30</span>HM (Akhwat & Ikhwan) serta Next Page Challenge (NPC).
+                  </p>
+                  <div class="text-xs font-semibold text-stone-800 dark:text-amber-200 pt-2 border-t border-stone-100 dark:border-stone-800">
+                    Koordinator: PIC Reading <span class="num-scramble" data-target="2027">2027</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PIC Divisi 2 -->
+              <div class="flex flex-col items-center">
+                <div class="w-0.5 h-5 md:h-6 bg-amber-400 dark:bg-amber-500/60"></div>
+                <div class="w-full h-full rounded-2xl bg-white dark:bg-paboba-darkCard border border-amber-200 dark:border-paboba-darkBorder p-5 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                      PIC Divisi <span class="num-scramble" data-target="02">02</span>
+                    </span>
+                    <span class="text-xs text-stone-400"><span class="num-scramble" data-target="2027">2027</span></span>
+                  </div>
+                  <h4 class="font-bold text-base text-stone-900 dark:text-white">
+                    Writing Challenge Division
+                  </h4>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 mb-3">
+                    Penanggung Jawab Next Line Challenge (NLC) & Proyek Antologi Memeluk Buku Bersama.
+                  </p>
+                  <div class="text-xs font-semibold text-stone-800 dark:text-amber-200 pt-2 border-t border-stone-100 dark:border-stone-800">
+                    Koordinator: PIC Writing <span class="num-scramble" data-target="2027">2027</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PIC Divisi 3 -->
+              <div class="flex flex-col items-center md:col-span-2 lg:col-span-1">
+                <div class="w-0.5 h-5 md:h-6 bg-amber-400 dark:bg-amber-500/60"></div>
+                <div class="w-full h-full rounded-2xl bg-white dark:bg-paboba-darkCard border border-amber-200 dark:border-paboba-darkBorder p-5 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                      PIC Divisi <span class="num-scramble" data-target="03">03</span>
+                    </span>
+                    <span class="text-xs text-stone-400"><span class="num-scramble" data-target="2027">2027</span></span>
+                  </div>
+                  <h4 class="font-bold text-base text-stone-900 dark:text-white">
+                    Literacy Event & Regional Squad
+                  </h4>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 mb-3">
+                    Penanggung Jawab Diskusi LENTERA & TREAD PABOBA (Jakarta, Jogja, Solo, Makassar).
+                  </p>
+                  <div class="text-xs font-semibold text-stone-800 dark:text-amber-200 pt-2 border-t border-stone-100 dark:border-stone-800">
+                    Koordinator: PIC Event & Squad <span class="num-scramble" data-target="2027">2027</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Batang Penghubung Tengah ke Cabang Baris Bawah (Divisi 04 & 05) -->
+          <div class="flex justify-center">
+            <div class="w-0.5 h-6 md:h-8 bg-amber-400 dark:bg-amber-500/60"></div>
+          </div>
+
+          <!-- Cabang Baris Bawah (Divisi 04 & 05) dengan Garis Penghubung Penuh -->
+          <div class="relative max-w-4xl mx-auto">
+            <!-- Garis Horizontal Bawah (Tablet & Desktop) menghubungkan pusat kolom kiri ke kanan -->
+            <div class="hidden md:block absolute top-0 left-1/4 right-1/4 h-0.5 bg-amber-400 dark:bg-amber-500/60"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- PIC Divisi 4 -->
+              <div class="flex flex-col items-center">
+                <div class="hidden md:block w-0.5 h-6 bg-amber-400 dark:bg-amber-500/60"></div>
+                <div class="w-full h-full rounded-2xl bg-white dark:bg-paboba-darkCard border border-amber-200 dark:border-paboba-darkBorder p-5 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                      PIC Divisi <span class="num-scramble" data-target="04">04</span>
+                    </span>
+                    <span class="text-xs text-stone-400"><span class="num-scramble" data-target="2027">2027</span></span>
+                  </div>
+                  <h4 class="font-bold text-base text-stone-900 dark:text-white">
+                    Creative Hub (SHASIKU)
+                  </h4>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 mb-3">
+                    Penanggung Jawab Event Sharing Isi Buku & Circle SATURASA.
+                  </p>
+                  <div class="text-xs font-semibold text-stone-800 dark:text-amber-200 pt-2 border-t border-stone-100 dark:border-stone-800">
+                    Koordinator: PIC Creative Hub <span class="num-scramble" data-target="2027">2027</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PIC Divisi 5 -->
+              <div class="flex flex-col items-center">
+                <div class="w-0.5 h-5 md:h-6 bg-amber-400 dark:bg-amber-500/60"></div>
+                <div class="w-full h-full rounded-2xl bg-white dark:bg-paboba-darkCard border border-amber-200 dark:border-paboba-darkBorder p-5 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                      PIC Divisi <span class="num-scramble" data-target="05">05</span>
+                    </span>
+                    <span class="text-xs text-stone-400"><span class="num-scramble" data-target="2027">2027</span></span>
+                  </div>
+                  <h4 class="font-bold text-base text-stone-900 dark:text-white">
+                    Volunteer Mission Team
+                  </h4>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 mb-3">
+                    Koordinasi seluruh kontributor, fasilitator kelas membaca, dan penggerak kebaikan literasi PABOBA.
+                  </p>
+                  <div class="text-xs font-semibold text-stone-800 dark:text-amber-200 pt-2 border-t border-stone-100 dark:border-stone-800">
+                    Koordinator: PIC Volunteer & Mission <span class="num-scramble" data-target="2027">2027</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== QUICK ACCESS REGISTER & REPORTS ==================== -->
+  <section class="py-20 bg-white dark:bg-paboba-darkBg border-t border-amber-100 dark:border-paboba-darkBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Register Panel -->
+        <div class="reveal rounded-3xl p-8 bg-hero-custom border border-amber-300/80 dark:border-paboba-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-400 mb-2">
+            Pendaftaran Terbuka
+          </div>
+          <h3 class="text-2xl font-bold text-stone-950 dark:text-white mb-2">
+            Mulai Perjalanan Literasimu
+          </h3>
+          <p class="text-sm text-stone-700 dark:text-stone-300 mb-6">
+            Pilih program atau lingkaran diskusi yang paling sesuai dengan ritme harianmu.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://forms.gle/daftar-c30hm-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion block text-left p-4 rounded-2xl bg-white/95 dark:bg-stone-900/90 border border-amber-200 dark:border-stone-700 hover:border-amber-500 shadow-sm">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400"><span class="num-scramble" data-target="01">01</span></div>
+              <div class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Join C<span class="num-scramble" data-target="30">30</span>HM</div>
+            </a>
+            <a href="https://forms.gle/daftar-nlc-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion block text-left p-4 rounded-2xl bg-white/95 dark:bg-stone-900/90 border border-amber-200 dark:border-stone-700 hover:border-amber-500 shadow-sm">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400"><span class="num-scramble" data-target="02">02</span></div>
+              <div class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Join NLC</div>
+            </a>
+            <a href="https://forms.gle/daftar-event-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion block text-left p-4 rounded-2xl bg-white/95 dark:bg-stone-900/90 border border-amber-200 dark:border-stone-700 hover:border-amber-500 shadow-sm">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400"><span class="num-scramble" data-target="03">03</span></div>
+              <div class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Join Event PABOBA</div>
+            </a>
+            <a href="https://forms.gle/daftar-saturasa-paboba" target="_blank" rel="noopener noreferrer" class="btn-motion block text-left p-4 rounded-2xl bg-white/95 dark:bg-stone-900/90 border border-amber-200 dark:border-stone-700 hover:border-amber-500 shadow-sm">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400"><span class="num-scramble" data-target="04">04</span></div>
+              <div class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Join Circle SATURASA</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Reports Panel -->
+        <div class="reveal reveal-delay-1 rounded-3xl p-8 bg-stone-50 dark:bg-paboba-darkCard border border-stone-200/80 dark:border-paboba-darkBorder flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-2">
+              Transparansi & Progres
+            </div>
+            <h3 class="text-2xl font-bold text-stone-950 dark:text-white mb-2">
+              Reports & Rekapitulasi
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mb-6">
+              Akses ringkasan capaian bacaan, halaman tuntas, dan karya tulisan peserta secara berkala.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <button onclick="openReportComingSoon('Laporan Challenge 30 Hari Membaca (C30HM)')" class="btn-motion w-full flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400">
+              <span class="text-sm font-bold text-stone-900 dark:text-white"><span class="num-scramble" data-target="1">1</span>. Laporan C<span class="num-scramble" data-target="30">30</span>HM</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">Buka Rekap</span>
+            </button>
+            <button onclick="openReportComingSoon('Laporan Next Page Challenge (NPC)')" class="btn-motion w-full flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400">
+              <span class="text-sm font-bold text-stone-900 dark:text-white"><span class="num-scramble" data-target="2">2</span>. Laporan NPC</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">Buka Rekap</span>
+            </button>
+            <button onclick="openReportComingSoon('Laporan Next Line Challenge (NLC)')" class="btn-motion w-full flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400">
+              <span class="text-sm font-bold text-stone-900 dark:text-white"><span class="num-scramble" data-target="3">3</span>. Laporan NLC</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">Buka Rekap</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & FOOTER ==================== -->
+  <footer id="contact" class="bg-amber-50/70 dark:bg-[#0D0C0A] border-t border-amber-200/80 dark:border-paboba-darkBorder pt-16 pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-amber-200/70 dark:border-stone-800">
+        <!-- Brand Column with Transparent Official PABOBA Logo -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-14 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 120 142" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PABOBA Footer">
+                <defs>
+                  <mask id="pabobaZMaskFooter">
+                    <rect width="120" height="142" fill="white"/>
+                    <path d="M35 45 H50 L35 63 H50" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M32 71 H47 L32 89 H47" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M56 61 H80 L56 88 H80" stroke="black" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </mask>
+                </defs>
+                <path d="M40 8 L96 17" stroke="#EAB308" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M35 16 L93 25" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M32 23 L90 32 C97 33 101 39 99 46 L86 98 C84 105 78 109 71 108 L64 107 L51 122 L53 105 L24 100 C17 99 13 93 15 86 L26 30 C27 25 29 22 32 23 Z" fill="#EAB308" mask="url(#pabobaZMaskFooter)"/>
+                <text x="60" y="138" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" class="fill-[#1E293B] dark:fill-amber-300 transition-colors">PABOBA</text>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold tracking-wide text-stone-950 dark:text-white">
+                KOMUNITAS <span class="num-scramble" data-target="30">30</span> HARI MEMBACA - PABOBA
+              </div>
+              <div class="text-xs font-serif italic text-stone-600 dark:text-amber-300">
+                Pantang Bobo Sebelum Baca &bull; <span lang="ar" dir="rtl" class="font-arabic not-italic text-sm font-bold">اِقْرَأْ</span> (Bacalah!)
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-stone-600 dark:text-stone-400 max-w-md leading-relaxed">
+            Menghidupkan budaya membaca dan menulis dengan hangat, konsisten, dan saling menguatkan di seluruh Indonesia.
+          </p>
+        </div>
+
+        <!-- Contact & Social Column (Tombol Salam Pembuka dihapus sesuai permintaan) -->
+        <div class="md:col-span-6 md:text-right flex flex-col md:items-end justify-between space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-2">
+              Contact & Kanal Resmi
+            </div>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mb-4">
+              Punya pertanyaan seputar pendaftaran, kolaborasi Squad Regional, atau kemitraan literasi?
+            </p>
+            <div class="flex flex-wrap md:justify-end gap-3">
+              <a href="https://instagram.com/30harimembaca" target="_blank" rel="noopener noreferrer" class="btn-motion inline-flex items-center px-5 py-2.5 rounded-full bg-yellow-grad text-stone-950 font-bold text-xs sm:text-sm shadow-sm">
+                <span>Instagram: @<span class="num-scramble" data-target="30">30</span>harimembaca</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <div>
+          &copy; <span class="num-scramble" data-target="2027">2027</span> KOMUNITAS <span class="num-scramble" data-target="30">30</span> HARI MEMBACA - PABOBA. All rights reserved.
+        </div>
+        <div class="font-serif italic">
+          "Pantang Bobo Sebelum Baca"
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WELCOME GREETING POP-UP MODAL ==================== -->
+  <div id="welcomeModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/65 backdrop-blur-sm" onclick="handleWelcomeOverlayClick(event)">
+    <div class="modal-box w-full max-w-lg rounded-3xl bg-hero-custom border border-amber-300 dark:border-amber-500/40 p-7 sm:p-9 shadow-2xl relative text-center overflow-hidden">
+      <!-- Subtle Corner Accent -->
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amber-300/40 dark:bg-amber-400/10 blur-2xl"></div>
+
+      <!-- Close Button -->
+      <button type="button" onclick="closeWelcomeModal()" aria-label="Tutup Sambutan" class="btn-motion absolute top-4 right-4 w-9 h-9 rounded-full bg-white/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center text-base font-bold border border-amber-200 dark:border-stone-700">
+        &times;
+      </button>
+
+      <!-- Transparent Official PABOBA Logo in Welcome Pop-up -->
+      <div class="w-16 h-20 mx-auto mb-3 flex items-center justify-center">
+        <svg viewBox="0 0 120 142" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PABOBA Sambutan">
+          <defs>
+            <mask id="pabobaZMaskModal">
+              <rect width="120" height="142" fill="white"/>
+              <path d="M35 45 H50 L35 63 H50" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M32 71 H47 L32 89 H47" stroke="black" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M56 61 H80 L56 88 H80" stroke="black" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </mask>
+          </defs>
+          <path d="M40 8 L96 17" stroke="#EAB308" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M35 16 L93 25" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M32 23 L90 32 C97 33 101 39 99 46 L86 98 C84 105 78 109 71 108 L64 107 L51 122 L53 105 L24 100 C17 99 13 93 15 86 L26 30 C27 25 29 22 32 23 Z" fill="#EAB308" mask="url(#pabobaZMaskModal)"/>
+          <text x="60" y="138" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" class="fill-[#1E293B] dark:fill-amber-300 transition-colors">PABOBA</text>
+        </svg>
+      </div>
+
+      <!-- Arabic Islamic Greeting Calligraphy -->
+      <div lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-3xl md:text-4xl font-bold text-stone-950 dark:text-amber-300 leading-relaxed mb-2 pt-1">
+        السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+      </div>
+
+      <p class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-200/90 mb-4">
+        Assalamu'alaikum Warahmatullahi Wabarakatuh
+      </p>
+
+      <div class="w-14 h-0.5 mx-auto bg-amber-400/80 rounded-full mb-4"></div>
+
+      <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white mb-2">
+        Ahlan wa Sahlan di PABOBA!
+      </h2>
+
+      <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-6">
+        Selamat datang di rumah hangat <strong>Komunitas <span class="num-scramble" data-target="30">30</span> Hari Membaca</strong>. Mari rawat semangat <span lang="ar" dir="rtl" class="font-arabic text-base font-bold text-stone-950 dark:text-amber-300">اِقْرَأْ</span> dan jadikan buku sebagai teman terbaik penutup harimu — <em>"Pantang Bobo Sebelum Baca"</em>.
+      </p>
+
+      <button type="button" onclick="closeWelcomeModal()" class="btn-motion w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-stone-950 dark:bg-amber-400 text-amber-300 dark:text-stone-950 font-bold text-sm shadow-lg">
+        Bismillah, Mulai Menjelajah
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN COMING SOON / PDF VIEWER PAGE FOR REPORTS ==================== -->
+  <div id="reportComingSoonPage" class="hidden fixed inset-0 z-50 overflow-y-auto bg-hero-custom flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-3xl rounded-3xl bg-white/95 dark:bg-paboba-darkCard/95 border border-amber-300/80 dark:border-paboba-darkBorder p-7 sm:p-10 shadow-2xl text-center relative my-auto">
+      <div id="reportStatusBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300 mb-4">
+        Arsip Dokumen PDF &bull; Coming Soon
+      </div>
+
+      <h2 id="reportPageTitle" class="text-2xl sm:text-3xl font-extrabold text-stone-950 dark:text-white mb-2">
+        Laporan Program PABOBA
+      </h2>
+
+      <p id="reportPageSubtitle" class="font-serif italic text-base sm:text-lg text-amber-800 dark:text-amber-200 mb-5">
+        Halaman Rekapitulasi &amp; Unduhan File PDF Segera Hadir
+      </p>
+
+      <div class="w-16 h-1 mx-auto rounded-full bg-yellow-grad mb-6"></div>
+
+      <!-- Mode A: Tampilan Coming Soon (jika link PDF belum diisi) -->
+      <div id="reportComingSoonContent">
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-lg mx-auto mb-7">
+          Dokumen rekapitulasi resmi dalam format <strong>PDF</strong> sedang disiapkan oleh tim pengelola PABOBA. Nantinya, Anda dapat melihat pratinjau laporan langsung di halaman ini maupun mengunduh file PDF-nya secara gratis.
+        </p>
+
+        <div class="p-6 rounded-2xl border-2 border-dashed border-amber-300 dark:border-stone-700 bg-amber-50/50 dark:bg-stone-900/50 mb-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            Slot Dokumen PDF Belum Diunggah
+          </div>
+          <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+            Status: Menunggu unggahan file PDF laporan batch terbaru
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Tampilan Pratinjau & Unduh PDF (otomatis aktif saat link PDF diisi) -->
+      <div id="reportPdfReadyContent" class="hidden mb-8">
+        <div class="w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-amber-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-900 mb-5">
+          <iframe id="reportPdfFrame" src="" title="Pratinjau Laporan PDF" class="w-full h-full border-0"></iframe>
+        </div>
+        <a id="reportPdfDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="btn-motion inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-yellow-grad text-stone-950 font-bold text-sm shadow-md">
+          Buka / Unduh File PDF &darr;
+        </a>
+      </div>
+
+      <button type="button" onclick="closeReportComingSoon()" class="btn-motion px-8 py-3.5 rounded-2xl bg-stone-950 dark:bg-amber-400 text-amber-300 dark:text-stone-950 font-bold text-sm shadow-md">
+        &larr; Kembali ke Beranda
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & ANIMATIONS ==================== -->
+  <script>
+    // 1. Theme Management (Light Mode & Night Mode)
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        themeLabel.textContent = 'Mode Terang';
+        localStorage.setItem('paboba-theme', 'dark');
+      } else {
+        htmlEl.classList.remove('dark');
+        themeLabel.textContent = 'Mode Malam';
+        localStorage.setItem('paboba-theme', 'light');
+      }
+    }
+
+    // Initialize theme from saved preference or system setting
+    const savedTheme = localStorage.getItem('paboba-theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(!htmlEl.classList.contains('dark'));
+    });
+    // 2. Two-Way Scroll-Reveal Animation (Scroll Down & Scroll Up)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Trigger random number scramble on numbers inside this revealed block
+          entry.target.querySelectorAll('.num-scramble').forEach(numEl => {
+            animateRandomNumber(numEl);
+          });
+        } else {
+          entry.target.classList.remove('is-visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -20px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 2B. Standalone Two-Way Observer & Animation for All Numbers (.num-scramble)
+    function animateRandomNumber(el) {
+      if (!el || el.dataset.scrambling === 'true') return;
+      const targetStr = el.dataset.target || el.textContent.trim();
+      el.dataset.target = targetStr;
+      el.dataset.scrambling = 'true';
+
+      const duration = 650;
+      const frameRate = 35;
+      const totalFrames = Math.ceil(duration / frameRate);
+      let frame = 0;
+
+      const timer = setInterval(() => {
+        frame++;
+        if (frame >= totalFrames) {
+          clearInterval(timer);
+          el.textContent = targetStr;
+          el.dataset.scrambling = 'false';
+          return;
+        }
+
+        const progress = frame / totalFrames;
+        const lockedCount = Math.floor(progress * targetStr.length);
+        let output = '';
+
+        for (let i = 0; i < targetStr.length; i++) {
+          const ch = targetStr[i];
+          if (!/\d/.test(ch)) {
+            output += ch;
+          } else if (i < lockedCount) {
+            output += ch;
+          } else {
+            output += Math.floor(Math.random() * 10);
+          }
+        }
+        el.textContent = output;
+      }, frameRate);
+    }
+
+    const numberElements = document.querySelectorAll('.num-scramble');
+    const numberObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateRandomNumber(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    numberElements.forEach(el => {
+      numberObserver.observe(el);
+      el.addEventListener('mouseenter', () => animateRandomNumber(el));
+    });
+
+    // 3. Button Micro-Interaction Ripple Effect
+    document.addEventListener('click', function (e) {
+      const target = e.target.closest('.btn-motion');
+      if (!target) return;
+
+      const circle = document.createElement('span');
+      const diameter = Math.max(target.clientWidth, target.clientHeight);
+      const radius = diameter / 2;
+      const rect = target.getBoundingClientRect();
+
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${e.clientX - rect.left - radius}px`;
+      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.classList.add('ripple-wave');
+
+      const existingRipple = target.querySelector('.ripple-wave');
+      if (existingRipple) {
+        existingRipple.remove();
+      }
+
+      target.appendChild(circle);
+      setTimeout(() => circle.remove(), 600);
+    });
+
+    // 4. Mobile Navigation & Accordion Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const hamburgerLines = document.getElementById('hamburgerLines').children;
+    let isMobileMenuOpen = false;
+
+    function toggleMobileMenu() {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      if (isMobileMenuOpen) {
+        mobileDrawer.style.maxHeight = mobileDrawer.scrollHeight + 250 + 'px';
+        hamburgerLines[0].style.transform = 'rotate(-42deg)';
+        hamburgerLines[1].style.opacity = '0';
+        hamburgerLines[2].style.transform = 'rotate(42deg)';
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      isMobileMenuOpen = false;
+      mobileDrawer.style.maxHeight = '0px';
+      hamburgerLines[0].style.transform = 'rotate(0)';
+      hamburgerLines[1].style.opacity = '1';
+      hamburgerLines[2].style.transform = 'rotate(0)';
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    function toggleMobileAccordion(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      const sign = btn.querySelector('span:last-child');
+      if (panel.style.maxHeight && panel.style.maxHeight !== '0px') {
+        panel.style.maxHeight = '0px';
+        sign.textContent = '+';
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        sign.textContent = '−';
+      }
+    }
+
+    // Desktop click fallback for dropdowns
+    function toggleDesktopDropdown(btn) {
+      const wrapper = btn.closest('.dropdown-wrapper');
+      document.querySelectorAll('.dropdown-wrapper').forEach(w => {
+        if (w !== wrapper) w.classList.remove('open');
+      });
+      wrapper.classList.toggle('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown-wrapper')) {
+        document.querySelectorAll('.dropdown-wrapper').forEach(w => w.classList.remove('open'));
+      }
+    });
+
+    // 5. Switch Tab between 5 Pilar Program & Struktur Bagan 2027
+    function switchSectionTab(tab) {
+      const viewProgram = document.getElementById('viewProgram');
+      const viewBagan = document.getElementById('viewBagan');
+      const tabProgramBtn = document.getElementById('tabProgramBtn');
+      const tabBaganBtn = document.getElementById('tabBaganBtn');
+
+      const activeClasses = ['bg-white', 'dark:bg-amber-400', 'text-stone-950', 'shadow-sm', 'font-bold'];
+      const inactiveClasses = ['text-stone-700', 'dark:text-stone-300', 'font-semibold'];
+
+      if (tab === 'program') {
+        viewProgram.classList.remove('hidden');
+        viewBagan.classList.add('hidden');
+        tabProgramBtn.classList.add(...activeClasses);
+        tabProgramBtn.classList.remove(...inactiveClasses);
+        tabBaganBtn.classList.remove(...activeClasses);
+        tabBaganBtn.classList.add(...inactiveClasses);
+        viewProgram.querySelectorAll('.num-scramble').forEach(el => animateRandomNumber(el));
+      } else {
+        viewProgram.classList.add('hidden');
+        viewBagan.classList.remove('hidden');
+        tabBaganBtn.classList.add(...activeClasses);
+        tabBaganBtn.classList.remove(...inactiveClasses);
+        tabProgramBtn.classList.remove(...activeClasses);
+        tabProgramBtn.classList.add(...inactiveClasses);
+        viewBagan.querySelectorAll('.num-scramble').forEach(el => animateRandomNumber(el));
+      }
+    }
+
+    // 6. Report Coming Soon & PDF Viewer Configuration
+    // PANDUAN UPLOAD LAPORAN: Cukup isi URL/nama file PDF di bawah ini (misal: 'laporan-c30hm.pdf' atau link Google Drive PDF)
+    const REPORT_PDF_LINKS = {
+      'Laporan Challenge 30 Hari Membaca (C30HM)': '',
+      'Laporan Next Page Challenge (NPC)': '',
+      'Laporan Next Line Challenge (NLC)': ''
+    };
+
+    const reportComingSoonPage = document.getElementById('reportComingSoonPage');
+    const reportPageTitle = document.getElementById('reportPageTitle');
+    const reportPageSubtitle = document.getElementById('reportPageSubtitle');
+    const reportStatusBadge = document.getElementById('reportStatusBadge');
+    const reportComingSoonContent = document.getElementById('reportComingSoonContent');
+    const reportPdfReadyContent = document.getElementById('reportPdfReadyContent');
+    const reportPdfFrame = document.getElementById('reportPdfFrame');
+    const reportPdfDownloadBtn = document.getElementById('reportPdfDownloadBtn');
+
+    function openReportComingSoon(reportName) {
+      if (!reportComingSoonPage) return;
+      reportPageTitle.textContent = reportName;
+
+      const pdfUrl = (REPORT_PDF_LINKS[reportName] || '').trim();
+      if (pdfUrl) {
+        reportStatusBadge.textContent = 'Arsip Dokumen PDF • Tersedia';
+        reportPageSubtitle.textContent = 'Pratinjau & Unduhan Dokumen Resmi PABOBA';
+        reportComingSoonContent.classList.add('hidden');
+        reportPdfReadyContent.classList.remove('hidden');
+        reportPdfFrame.src = pdfUrl;
+        reportPdfDownloadBtn.href = pdfUrl;
+      } else {
+        reportStatusBadge.textContent = 'Arsip Dokumen PDF • Coming Soon';
+        reportPageSubtitle.textContent = 'Halaman Rekapitulasi & Unduhan File PDF Segera Hadir';
+        reportComingSoonContent.classList.remove('hidden');
+        reportPdfReadyContent.classList.add('hidden');
+        reportPdfFrame.src = '';
+      }
+
+      reportComingSoonPage.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReportComingSoon() {
+      if (!reportComingSoonPage) return;
+      reportComingSoonPage.classList.add('hidden');
+      reportPdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (reportComingSoonPage && !reportComingSoonPage.classList.contains('hidden')) closeReportComingSoon();
+        if (welcomeModal && welcomeModal.classList.contains('active')) closeWelcomeModal();
+      }
+    });
+
+    // 7. Welcome Pop-up Modal Handlers
+    const welcomeModal = document.getElementById('welcomeModal');
+
+    function openWelcomeModal() {
+      if (welcomeModal) {
+        welcomeModal.classList.add('active');
+      }
+    }
+
+    function closeWelcomeModal() {
+      if (welcomeModal) {
+        welcomeModal.classList.remove('active');
+        sessionStorage.setItem('paboba-welcomed', 'true');
+      }
+    }
+
+    function handleWelcomeOverlayClick(e) {
+      if (e.target === welcomeModal) {
+        closeWelcomeModal();
+      }
+    }
+
+    // 8. Kinetic & Random Character Motion for Hero Titles
+    const communityTitleEl = document.getElementById('kineticCommunityTitle');
+    const originalCommunityText = 'KOMUNITAS 30 HARI MEMBACA';
+    const scrambleGlyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let isScrambling = false;
+
+    function triggerKineticScramble() {
+      if (!communityTitleEl || isScrambling) return;
+      isScrambling = true;
+      let iteration = 0;
+
+      const interval = setInterval(() => {
+        communityTitleEl.textContent = originalCommunityText
+          .split('')
+          .map((char, idx) => {
+            if (char === ' ') return ' ';
+            if (idx < iteration) return originalCommunityText[idx];
+            if (/\d/.test(char)) return Math.floor(Math.random() * 10);
+            return scrambleGlyphs[Math.floor(Math.random() * scrambleGlyphs.length)];
+          })
+          .join('');
+
+        if (iteration >= originalCommunityText.length) {
+          clearInterval(interval);
+          communityTitleEl.textContent = originalCommunityText;
+          isScrambling = false;
+        }
+        iteration += 0.75;
+      }, 28);
+    }
+
+    function triggerPabobaRandomMotion() {
+      const letters = document.querySelectorAll('#pabobaBadgeTitle .paboba-letter');
+      letters.forEach((letter, index) => {
+        const randomY = (Math.random() * -8 - 3).toFixed(1);
+        const randomRot = (Math.random() * 16 - 8).toFixed(1);
+        setTimeout(() => {
+          letter.style.transform = `translateY(${randomY}px) rotate(${randomRot}deg) scale(1.1)`;
+          setTimeout(() => {
+            letter.style.transform = 'translateY(0px) rotate(0deg) scale(1)';
+          }, 380);
+        }, index * 70);
+      });
+    }
+
+    // Tagline wave motion
+    function triggerTaglineWave() {
+      const words = document.querySelectorAll('#taglineMotion .tagline-word');
+      words.forEach((word, index) => {
+        const randomTilt = (Math.random() * 10 - 5).toFixed(1);
+        setTimeout(() => {
+          word.style.transform = `translateY(-7px) rotate(${randomTilt}deg) scale(1.06)`;
+          setTimeout(() => {
+            word.style.transform = 'translateY(0px) rotate(0deg) scale(1)';
+          }, 420);
+        }, index * 95);
+      });
+    }
+
+    // Periodic gentle random motion so the hero title stays lively
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        triggerPabobaRandomMotion();
+        setTimeout(triggerTaglineWave, 600);
+      }
+    }, 6500);
+
+    // 9. Alternating Background Silhouettes (Reading vs Group Discussion)
+    const scene1 = document.getElementById('silhouetteScene1');
+    const scene2 = document.getElementById('silhouetteScene2');
+    let activeSceneIndex = 1;
+
+    setInterval(() => {
+      if (!scene1 || !scene2) return;
+      if (activeSceneIndex === 1) {
+        scene1.classList.remove('active-scene');
+        scene2.classList.add('active-scene');
+        activeSceneIndex = 2;
+      } else {
+        scene2.classList.remove('active-scene');
+        scene1.classList.add('active-scene');
+        activeSceneIndex = 1;
+      }
+    }, 6000);
+
+    // Trigger initial welcome pop-up & hero text motion on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        triggerKineticScramble();
+        triggerPabobaRandomMotion();
+        triggerTaglineWave();
+        document.querySelectorAll('.num-scramble').forEach(el => animateRandomNumber(el));
+      }, 350);
+
+      if (!sessionStorage.getItem('paboba-welcomed')) {
+        setTimeout(() => {
+          openWelcomeModal();
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
